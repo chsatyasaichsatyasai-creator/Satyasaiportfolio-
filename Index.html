@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portfolio</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#fff;
+    scroll-behavior:smooth;
+}
+
+/* Loader */
+#loader{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+#loader h1{
+    color:#00f7ff;
+    animation:blink 1s infinite;
+}
+@keyframes blink{
+    0%,100%{opacity:1;}
+    50%{opacity:0.2;}
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:15px 30px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    z-index:100;
+}
+nav a{
+    color:#fff;
+    margin:0 10px;
+    text-decoration:none;
+}
+
+/* Sections */
+section{
+    padding:100px 20px;
+}
+
+/* Hero */
+.hero{
+    text-align:center;
+}
+.hero img{
+    width:150px;
+    border-radius:50%;
+    border:3px solid cyan;
+}
+.btn{
+    padding:10px 20px;
+    border:none;
+    background:linear-gradient(45deg,cyan,purple);
+    color:#fff;
+    margin:10px;
+    cursor:pointer;
+    border-radius:20px;
+}
+
+/* Glass Cards */
+.card{
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    margin:15px;
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-10px);
+}
+
+/* Skills */
+.skill-bar{
+    background:#333;
+    border-radius:20px;
+    margin:10px 0;
+}
+.skill-fill{
+    height:10px;
+    border-radius:20px;
+    background:cyan;
+    width:0;
+}
+
+/* Grid */
+.grid{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+/* Contact */
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+    border:none;
+    border-radius:10px;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+}
+
+/* Back to top */
+#topBtn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:cyan;
+    border:none;
+    padding:10px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .grid{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Loader -->
+<div id="loader"><h1>Loading...</h1></div>
+
+<!-- Navbar -->
+<nav>
+    <h2>Portfolio</h2>
+    <div>
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+    <img src="https://via.placeholder.com/150">
+    <h1>Your Name</h1>
+    <h3 id="typing"></h3>
+    <button class="btn">Download Resume</button>
+    <button class="btn">Contact Me</button>
+</section>
+
+<!-- About -->
+<section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+        <p>I am an aspiring software engineer passionate about AI and web development.</p>
+    </div>
+</section>
+
+<!-- Education -->
+<section>
+    <h2>Education</h2>
+    <div class="card">
+        <h3>B.Tech</h3>
+        <p>XYZ College (2022-2026)</p>
+        <p>CGPA: 8.5</p>
+    </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="card">
+        <p>HTML</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+        <p>CSS</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+        <p>JavaScript</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Project 1</h3>
+            <p>AI Chatbot</p>
+            <button class="btn">GitHub</button>
+            <button class="btn">Live</button>
+        </div>
+        <div class="card">
+            <h3>Project 2</h3>
+            <p>Portfolio Website</p>
+            <button class="btn">GitHub</button>
+            <button class="btn">Live</button>
+        </div>
+    </div>
+</section>
+
+<!-- Certifications -->
+<section>
+    <h2>Certifications</h2>
+    <div class="card">Cisco | AI | Cloud</div>
+</section>
+
+<!-- Achievements -->
+<section>
+    <h2>Achievements</h2>
+    <div class="card">Hackathons | Awards</div>
+</section>
+
+<!-- Internship -->
+<section>
+    <h2>Internship</h2>
+    <div class="card">
+        <p>Company: ABC</p>
+        <p>Role: Developer</p>
+    </div>
+</section>
+
+<!-- Profiles -->
+<section>
+    <h2>Coding Profiles</h2>
+    <div class="grid">
+        <div class="card">GitHub</div>
+        <div class="card">LinkedIn</div>
+        <div class="card">LeetCode</div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+        <input type="text" placeholder="Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Message"></textarea>
+        <button class="btn">Send</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Your Name</p>
+</footer>
+
+<button id="topBtn"><i class="fa fa-arrow-up"></i></button>
+
+<script>
+// Loader
+window.onload = () => {
+    document.getElementById("loader").style.display="none";
+};
+
+// Typing effect
+const text = ["Aspiring Software Engineer","Web Developer","AI Enthusiast"];
+let i=0,j=0,current="",isDeleting=false;
+function type(){
+    if(i<text.length){
+        if(!isDeleting && j<=text[i].length){
+            current=text[i].substring(0,j++);
+        }else if(isDeleting && j>=0){
+            current=text[i].substring(0,j--);
+        }
+        if(j==text[i].length) isDeleting=true;
+        if(j==0){isDeleting=false;i++;}
+    }else{i=0;}
+    document.getElementById("typing").innerHTML=current;
+    setTimeout(type,100);
+}
+type();
+
+// Skills animation
+window.addEventListener("scroll",()=>{
+    document.querySelectorAll(".skill-fill").forEach(bar=>{
+        bar.style.width=bar.dataset.width;
+    });
+});
+
+// Back to top
+document.getElementById("topBtn").onclick=()=>{
+    window.scrollTo({top:0,behavior:'smooth'});
+};
+</script>
+
+</body>
+</html>
